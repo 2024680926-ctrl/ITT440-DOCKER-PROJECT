@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: itt440-mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: Itt440_Root@2026!
+      MYSQL_DATABASE: itt440_db
+      MYSQL_USER: itt440_user
+      MYSQL_PASSWORD: Itt440_DB@2026!
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+    networks:
+      - itt440-network
+
+networks:
+  itt440-network:
+    driver: bridge
+
+volumes:
+  db_data:
