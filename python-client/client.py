@@ -1,5 +1,5 @@
 """
-ITT440 Group Project - Python Socket Client (Person 3)
+Python Socket Client
 
 What this client does:
   1. Connects over TCP to the Python server (service name "python-server", port 5001).
