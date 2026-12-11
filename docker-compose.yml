@@ -27,6 +27,12 @@ services:
   python-server:
     build: ./python-server
     container_name: python-server
+    restart: on-failure
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - DB_NAME=itt440_db
     depends_on:
       - db
     ports:
@@ -45,6 +51,11 @@ services:
   python-client:
     build: ./python-client
     container_name: python-client
+    restart: on-failure
+    environment:
+      - SERVER_HOST=python-server
+      - SERVER_PORT=5001
+      - CLIENT_PORT=6001
     depends_on:
       - python-server
     networks:
